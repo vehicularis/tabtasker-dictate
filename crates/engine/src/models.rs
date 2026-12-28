@@ -148,6 +148,8 @@ pub fn verified(path: &Path, model: &ModelFile) -> Result<()> {
 
 fn download_client() -> std::result::Result<reqwest::Client, String> {
   if rustls::crypto::CryptoProvider::get_default().is_none() {
+    // Deprecated only for lacking post-quantum key exchange. aws-lc-rs has it, but brings a C library to build.
+    #[expect(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
   }
   // No deadline on the whole download, which a slow connection can't meet: each read gets 30 s instead.
