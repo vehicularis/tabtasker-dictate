@@ -273,6 +273,8 @@ fn client() -> Result<&'static reqwest::Client, Error> {
   CLIENT
     .get_or_init(|| {
       if rustls::crypto::CryptoProvider::get_default().is_none() {
+        // Deprecated only for lacking post-quantum key exchange. aws-lc-rs has it, but brings a C library to build.
+        #[expect(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
       }
       // No redirects: the key goes to the Messages API and nowhere it might be sent on to.
